@@ -1,0 +1,6 @@
+[
+  {"id": "correct", "reference_answer": "42", "messages": [{"role": "user", "content": "What is six times seven?"}, {"role": "assistant", "content": "Six groups with seven items gives forty two items. #### 42"}]},
+  {"id": "wrong-but-shaped", "reference_answer": "42", "response": "Here are enough words to satisfy a weak reasoning proxy. #### 99"},
+  {"id": "decimal", "reference_answer": "1200", "response": "#### 1,200.00"},
+  {"id": "missing-marker", "reference_answer": "15", "response": "The result is 15"}
+]

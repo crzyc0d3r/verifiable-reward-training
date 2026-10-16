@@ -1,0 +1,3 @@
+# Versions checked in the public reference workshop at the documented commit.
+sagemaker==3.21.0
+datasets==5.0.0
