@@ -33,16 +33,7 @@ The verifier supports signed numbers, correctly comma-grouped integers, and deci
 
 Evaluation requires exactly one prediction for every fixed held-out id. The same reward parser evaluates both sets of fabricated outputs. Preserve the actual model revision, dataset membership, seed, temperature, token limit, reward code, and raw generations before making a real before/after claim. A separate MATH benchmark does not substitute for evaluating the untouched base and customized model on the same held-out experiment.
 
-```mermaid
-flowchart TD
-    D["Prompt and numeric reference"] --> S["Fixed disjoint dataset split"]
-    S --> R["Generated rollout records"]
-    R --> V["Numeric verifier and reward components"]
-    V --> E["Fixed held-out evaluation"]
-    V --> A["Relative reward example"]
-    V --> C["Optional registered cloud evaluator"]
-    C --> T["SageMaker RLVR trainer configuration"]
-```
+![Verifiable Reward Training · Architecture and data flow](docs/architecture.svg)
 
 ## Optional real SageMaker workflow
 
@@ -87,7 +78,7 @@ That snippet is an integration example, not a standalone cloud provisioning scri
 
 For the full run, use the upstream 180-record GSM8K preparation or a reviewed dataset of your own; never treat synthetic smoke data as representative evaluation. Register the tested scorer as an evaluator and provide that resource through `custom_reward_function`. Keep baseline and customized inference prompts and decoding settings identical. After saving real evaluation artifacts, follow the lab's deployment and reverse-order cleanup steps if endpoint testing is required. No cloud training, inference, deployment, or performance claims were validated in this local run.
 
-## CODE MAP
+## Code map
 
 | File | Responsibility and connection |
 | --- | --- |
